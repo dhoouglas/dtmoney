@@ -3,11 +3,10 @@ import { NavigationContainer } from "@react-navigation/native";
 
 import { PublicRoutes } from "./PublicRoutes";
 import { PrivateRoutes } from "./PrivateRoutes";
+import { StatusBar } from "expo-status-bar";
 
 export function NavigationRoutes() {
-  const [user, setUser] = useState({
-    name: "John Doe",
-  });
+  const [user, setUser] = useState(undefined);
 
   const Routes = useCallback(() => {
     if (!user) {
@@ -19,6 +18,7 @@ export function NavigationRoutes() {
 
   return (
     <NavigationContainer>
+      <StatusBar style="light" />
       <Routes />
     </NavigationContainer>
   );
